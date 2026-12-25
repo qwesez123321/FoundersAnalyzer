@@ -25,17 +25,18 @@ public class ShareValidationService {
             long companyId,
             LocalDate date
     ) {
+        return summarize(
+                founderService.findDirectFounders(companyId, date)
+        );
+    }
 
-        List<DirectFounder> founders =
-                founderService.findDirectFounders(
-                        companyId, date
-                );
-
+    static ShareValidationResult summarize(
+            List<DirectFounder> founders
+    ) {
         BigDecimal knownSum = BigDecimal.ZERO;
         boolean hasUnknownShares = false;
 
         for (DirectFounder founder : founders) {
-
             BigDecimal share = founder.sharePercent();
 
             if (share == null) {
